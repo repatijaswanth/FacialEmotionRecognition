@@ -31,6 +31,7 @@ MODEL_URL  = 'https://github.com/opencv/opencv_3rdparty/raw/dnn_samples_face_det
 
 app = Flask(__name__)
 CORS(app)
+app = Flask(__name__, static_folder='../frontend/build', static_url_path='/')
 
 # ── Download face-detector files if missing ────────────────
 def ensure_face_models():
@@ -196,3 +197,10 @@ if __name__ == '__main__':
     print("[INFO] Server running at http://localhost:5000")
     port = int(os.environ.get('PORT', 5000))
     app.run(host='0.0.0.0', port=port, debug=False)
+    
+@app.route('/', defaults={'path': ''})
+@app.route('/<path:path>')
+def serve_frontend(path):
+    if path and os.path.exists(os.path.join(app.static_folder, path)):
+        return app.send_static_file(path)
+    return app.send_static_file('index.html')
