@@ -190,8 +190,14 @@ def predict():
 
     return jsonify({'faces': results, 'annotated_image': annotated_b64})
 
+# ── Load resources when the application starts ─────────────
+load_resources()
+
 # ── Entry point ────────────────────────────────────────────
-if __name__ == '__main__':
-    load_resources()
-    print("[INFO] Server running at http://localhost:5000")
-    app.run(host='0.0.0.0', port=5000, debug=False)
+if __name__ == "__main__":
+    print("[INFO] Server running...")
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=False
+    )
