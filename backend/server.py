@@ -32,7 +32,6 @@ MODEL_URL  = 'https://github.com/opencv/opencv_3rdparty/raw/dnn_samples_face_det
 app = Flask(__name__)
 CORS(app)
 
-
 # ── Download face-detector files if missing ────────────────
 def ensure_face_models():
     for path, url in [(PROTO_PATH, PROTO_URL), (MODEL_PATH, MODEL_URL)]:
@@ -195,6 +194,4 @@ def predict():
 if __name__ == '__main__':
     load_resources()
     print("[INFO] Server running at http://localhost:5000")
-    port = int(os.environ.get('PORT', 5000))
-    app.run(host='0.0.0.0', port=port, debug=False)
-    
+    app.run(host='0.0.0.0', port=5000, debug=False)
