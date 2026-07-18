@@ -86,7 +86,7 @@ export default function App() {
   // ── health check ──────────────────────────────────────────
   const checkHealth = useCallback(async () => {
     try {
-      await axios.get('/health', { timeout: 3000 });
+      await axios.get(`${process.env.REACT_APP_BACKEND_URL}/health`, { timeout: 3000 });
       setBackendOk(true);
     } catch {
       setBackendOk(false);
@@ -121,7 +121,7 @@ export default function App() {
     const formData = new FormData();
     formData.append('image', file);
     try {
-      const res = await axios.post(`/predict?conf=${confThresh}`, formData, {
+     const res = await axios.post(`${process.env.REACT_APP_BACKEND_URL}/predict?conf=${confThresh}`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
         timeout: 30000,
       });
